@@ -173,6 +173,19 @@ test('+Add Lo-fi shows all six controls', async ({ page }) => {
   await expect(group.getByText('Level')).toBeVisible()
 })
 
+test('+Add Tremolo/Pan supports mode switch and persists visible mode label', async ({ page }) => {
+  await gotoEffects(page)
+  await page.getByRole('button', { name: '+ Add effect' }).click()
+  await page.getByRole('menuitem', { name: 'Tremolo/Pan' }).click()
+
+  const group = page.getByRole('group', { name: /Tremolo\/Pan, position 5 of 5/ })
+  await expect(group).toBeVisible()
+  await expect(group).toContainText('tremolo')
+
+  await group.getByRole('button', { name: 'pan', exact: true }).click()
+  await expect(group).toContainText('pan')
+})
+
 test('× removes a slot', async ({ page }) => {
   await gotoEffects(page)
   await page.getByRole('button', { name: '+ Add effect' }).click()
