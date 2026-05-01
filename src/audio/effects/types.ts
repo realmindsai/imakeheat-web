@@ -82,8 +82,8 @@ export type Slot =
   | (SlotBase & { kind: 'junoChorus'; params: { rateHz: number; depth: number; mix: number; waveform: ModWaveform; color: number } })
   | (SlotBase & { kind: 'flanger'; params: { rateHz: number; depth: number; feedback: number; mix: number; waveform: ModWaveform } })
   | (SlotBase & { kind: 'phaser'; params: { rateHz: number; depth: number; feedback: number; mix: number; waveform: ModWaveform } })
-  | (SlotBase & { kind: 'tremoloPan'; params: { mode: TremoloPanMode; rateHz: number; depth: number; waveform: ModWaveform } })
-  | (SlotBase & { kind: 'wah'; params: { mode: WahMode; centerHz: number; q: number; depth: number; sensitivity: number; mix: number } })
+  | (SlotBase & { kind: 'tremoloPan'; params: { mode: TremoloPanMode; rateHz: number; depth: number; waveform: ModWaveform; stereoPhaseDeg: number; mix: number } })
+  | (SlotBase & { kind: 'wah'; params: { mode: WahMode; rateHz: number; depth: number; q: number; baseFreq: number; mix: number } })
 
 export type Chain = Slot[]
 
