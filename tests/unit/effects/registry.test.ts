@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest'
 import { registry } from '../../../src/audio/effects/registry'
 
 describe('effect registry', () => {
-  it('exposes all phase1 and phase2 effect kinds', () => {
+  it('exposes all phase1, phase2, and phase3 effect kinds', () => {
     const kinds = Array.from(registry.keys()).sort()
     expect(kinds).toEqual([
       'cassette',
+      'chorus',
       'compressor',
       'crusher',
       'distortion',
@@ -13,16 +14,21 @@ describe('effect registry', () => {
       'equalizer',
       'filter',
       'filterDrive',
+      'flanger',
       'isolator',
+      'junoChorus',
       'loFi',
+      'phaser',
       'overdrive',
       'pitch',
       'reverb',
       'srhold',
       'tapeEcho',
       'timeCtrlDly',
+      'tremoloPan',
       'vinyl303',
       'vinyl404',
+      'wah',
       'wrmSaturator',
     ])
   })

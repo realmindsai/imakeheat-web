@@ -3,11 +3,16 @@
 
 import type { ReactElement } from 'react'
 
+export type TremoloPanMode = 'tremolo' | 'pan'
+export type ModWaveform = 'sine' | 'triangle'
+export type WahMode = 'auto' | 'env'
+
 export type EffectKind =
   | 'crusher' | 'srhold' | 'pitch' | 'filter'
   | 'isolator' | 'equalizer' | 'filterDrive' | 'compressor' | 'loFi'
   | 'echo' | 'reverb' | 'vinyl303' | 'vinyl404' | 'cassette'
   | 'timeCtrlDly' | 'tapeEcho' | 'overdrive' | 'distortion' | 'wrmSaturator'
+  | 'chorus' | 'junoChorus' | 'flanger' | 'phaser' | 'tremoloPan' | 'wah'
 
 export interface SlotBase {
   id: string
@@ -73,6 +78,12 @@ export type Slot =
   | (SlotBase & { kind: 'vinyl303'; params: { comp: number; noise: number; wowFlutter: number; level: number } })
   | (SlotBase & { kind: 'vinyl404'; params: { frequency: number; noise: number; wowFlutter: number } })
   | (SlotBase & { kind: 'cassette'; params: { tone: number; hiss: number; ageYears: number; drive: number; wowFlutter: number; catch: number } })
+  | (SlotBase & { kind: 'chorus'; params: { rateHz: number; depth: number; mix: number; waveform: ModWaveform } })
+  | (SlotBase & { kind: 'junoChorus'; params: { mode: 1 | 2 | 3; mix: number } })
+  | (SlotBase & { kind: 'flanger'; params: { rateHz: number; depth: number; feedback: number; mix: number; waveform: ModWaveform } })
+  | (SlotBase & { kind: 'phaser'; params: { rateHz: number; depth: number; feedback: number; mix: number; waveform: ModWaveform } })
+  | (SlotBase & { kind: 'tremoloPan'; params: { mode: TremoloPanMode; rateHz: number; depth: number; waveform: ModWaveform } })
+  | (SlotBase & { kind: 'wah'; params: { mode: WahMode; centerHz: number; q: number; depth: number; sensitivity: number; mix: number } })
 
 export type Chain = Slot[]
 
