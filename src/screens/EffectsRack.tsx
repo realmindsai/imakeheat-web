@@ -68,6 +68,18 @@ function valueLabel(slot: Slot): string {
       return `drive ${slot.params.drive.toFixed(2)}`
     case 'wrmSaturator':
       return `amt ${slot.params.amount.toFixed(2)}`
+    case 'chorus':
+      return `mix ${slot.params.mix.toFixed(2)}`
+    case 'junoChorus':
+      return `mix ${slot.params.mix.toFixed(2)}`
+    case 'flanger':
+      return `mix ${slot.params.mix.toFixed(2)}`
+    case 'phaser':
+      return `mix ${slot.params.mix.toFixed(2)}`
+    case 'tremoloPan':
+      return `${slot.params.mode} ${slot.params.rateHz.toFixed(1)}Hz`
+    case 'wah':
+      return `${slot.params.mode} mix ${slot.params.mix.toFixed(2)}`
     case 'vinyl303':
       return `comp ${slot.params.comp}`
     case 'vinyl404':

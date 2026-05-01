@@ -79,7 +79,7 @@ export type Slot =
   | (SlotBase & { kind: 'vinyl404'; params: { frequency: number; noise: number; wowFlutter: number } })
   | (SlotBase & { kind: 'cassette'; params: { tone: number; hiss: number; ageYears: number; drive: number; wowFlutter: number; catch: number } })
   | (SlotBase & { kind: 'chorus'; params: { rateHz: number; depth: number; mix: number; waveform: ModWaveform } })
-  | (SlotBase & { kind: 'junoChorus'; params: { mode: 1 | 2 | 3; mix: number } })
+  | (SlotBase & { kind: 'junoChorus'; params: { rateHz: number; depth: number; mix: number; waveform: ModWaveform; color: number } })
   | (SlotBase & { kind: 'flanger'; params: { rateHz: number; depth: number; feedback: number; mix: number; waveform: ModWaveform } })
   | (SlotBase & { kind: 'phaser'; params: { rateHz: number; depth: number; feedback: number; mix: number; waveform: ModWaveform } })
   | (SlotBase & { kind: 'tremoloPan'; params: { mode: TremoloPanMode; rateHz: number; depth: number; waveform: ModWaveform } })
